@@ -15,10 +15,12 @@ const BookGallery = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        // Menggunakan path /shared/ sesuai log error kamu
         const [resBuku, resKategori] = await Promise.all([
-          axios.get("http://localhost/perpusapi/api/buku.php"),
-          axios.get("http://localhost/perpusapi/api/kategori.php")
+          axios.get("http://localhost/perpusapi/shared/buku.php"),
+          axios.get("http://localhost/perpusapi/shared/kategori.php")
         ]);
+        
         setBuku(resBuku.data);
         setKategori(resKategori.data);
         setLoading(false);
